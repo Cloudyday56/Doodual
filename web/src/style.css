@@ -1,12 +1,12 @@
 :root {
-  color-scheme: light dark;
-  --bg: light-dark(#f6f5f1, #17181b);
-  --card: light-dark(#ffffff, #212327);
-  --text: light-dark(#1d1e20, #ecebe7);
-  --muted: light-dark(#5f6166, #a5a7ad);
-  --line: light-dark(#dcdad3, #383b41);
-  --mlp: light-dark(#c2410c, #fb8a4c);
-  --cnn: light-dark(#1c62bd, #6cabf7);
+  color-scheme: light;
+  --bg: #f6f5f1;
+  --card: #ffffff;
+  --text: #1d1e20;
+  --muted: #5f6166;
+  --line: #dcdad3;
+  --mlp: #c2410c;
+  --cnn: #1c62bd;
   font: 16px/1.45 system-ui, sans-serif;
   background: var(--bg);
   color: var(--text);

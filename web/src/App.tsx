@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
-import { DrawingPad, PAD_SIDE } from './components/DrawingPad';
+import { DrawingPad } from './components/DrawingPad';
 import { Facts } from './components/Facts';
 import { ModelView } from './components/ModelView';
 import { Player } from './components/Player';
 import type { Info, Predict } from './models';
 import { rasterizeAsDrawn, rasterizeCentered, type Stroke } from './raster';
+import { PAD_SIDE } from './strokes';
 
 interface Props {
   info: Promise<Info>;

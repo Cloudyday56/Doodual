@@ -1,8 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type Dispatch, type PointerEvent, type SetStateAction } from 'react';
 import { LINE_FRACTION, type Point, type Stroke } from '../raster';
-
-/** Strokes are stored in a square of this side, whatever the canvas size on screen. */
-export const PAD_SIDE = 256;
+import { extend, PAD_SIDE } from '../strokes';
 
 interface Props {
   strokes: readonly Stroke[];
@@ -13,6 +11,7 @@ interface Props {
 export function DrawingPad({ strokes, setStrokes }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const pointer = useRef<number | null>(null); // the finger or pen drawing now
+  const last = useRef<Point>([0, 0]); // where it was, possibly outside the canvas
   const [side, setSide] = useState(0); // canvas size in device pixels
 
   useEffect(() => {
@@ -45,14 +44,16 @@ export function DrawingPad({ strokes, setStrokes }: Props) {
     pointer.current = e.pointerId;
     e.currentTarget.setPointerCapture(e.pointerId);
     const point = locate(e.currentTarget, e);
+    last.current = point;
     setStrokes((all) => [...all, [point]]);
   };
   const move = (e: PointerEvent<HTMLCanvasElement>) => {
     if (e.pointerId !== pointer.current) return;
     // Browsers merge fast movements into one event; this gets every point back.
     const events = e.nativeEvent.getCoalescedEvents?.() ?? [];
-    const points = (events.length ? events : [e]).map((event) => locate(e.currentTarget, event));
-    setStrokes((all) => (all.length ? [...all.slice(0, -1), [...all[all.length - 1], ...points]] : [points]));
+    const path = [last.current, ...(events.length ? events : [e]).map((event) => locate(e.currentTarget, event))];
+    last.current = path[path.length - 1];
+    setStrokes((all) => extend(all, path));
   };
   const end = (e: PointerEvent<HTMLCanvasElement>) => {
     if (e.pointerId === pointer.current) pointer.current = null;
