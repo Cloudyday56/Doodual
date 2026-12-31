@@ -15,9 +15,6 @@ const SCALE = SIDE / FRAME;
 const RADIUS = (LINE / 2) * SCALE;
 const SUB = 8; // 8x8 samples per pixel for smooth edges
 
-/** Line width as a fraction of the image side, so the canvas can match it. */
-export const LINE_FRACTION = LINE / FRAME;
-
 /** The drawing scaled and centred, as in the training data. */
 export function rasterizeCentered(strokes: readonly Stroke[]): Float32Array {
   let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;

@@ -1,7 +1,7 @@
 """Evaluate both models on the test set and write everything the web page needs.
 
     web/public/models/cnn.onnx      the CNN, weights included
-    web/public/models/mlp.bin       the MLP weights, then biases, as little-endian float32
+    web/public/models/mlp.bin       the MLP weights, then biases
     web/public/models/models.json   class names, MLP layer sizes and test metrics
 """
 import json

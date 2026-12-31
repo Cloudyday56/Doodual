@@ -9,12 +9,13 @@ const ROWS: [label: string, value: (m: Metrics) => string][] = [
   ['Learned parameters', (m) => m.params.toLocaleString('en')],
 ];
 
-/** Test results of both models, and the list of classes. */
-export function Facts({ classes, metrics }: Info) {
+/** Test results of both models, folded away until asked for. */
+export function Facts({ metrics }: Pick<Info, 'metrics'>) {
   return (
-    <section className="facts" aria-labelledby="facts-title">
-      <h2 id="facts-title">On 50,000 test drawings</h2>
+    <details className="facts">
+      <summary>How accurate are they?</summary>
       <table>
+        <caption>Results on 50,000 drawings neither model had seen</caption>
         <thead>
           <tr><th /><th scope="col">MLP</th><th scope="col">CNN</th></tr>
         </thead>
@@ -28,10 +29,6 @@ export function Facts({ classes, metrics }: Info) {
           ))}
         </tbody>
       </table>
-      <details>
-        <summary>The 50 things they know</summary>
-        <p>{classes.join(', ')}</p>
-      </details>
-    </section>
+    </details>
   );
 }

@@ -6,13 +6,14 @@ interface Props {
   id: 'mlp' | 'cnn';
   name: string;
   about: string;
+  accuracy?: number;
   model: Promise<Predict>;
   image: Float32Array | null;
   classes: readonly string[];
 }
 
 /** One model's panel: its five best guesses for the current drawing. */
-export function Player({ id, name, about, model, image, classes }: Props) {
+export function Player({ id, name, about, accuracy, model, image, classes }: Props) {
   const { state, guesses } = useGuesses(model, image);
   const status =
     state === 'loading' ? 'Loading…'
@@ -24,6 +25,7 @@ export function Player({ id, name, about, model, image, classes }: Props) {
     <section className={`player ${id}`} aria-labelledby={`${id}-name`}>
       <h2 id={`${id}-name`}>{name}</h2>
       <p className="about">{about}</p>
+      <p className="accuracy">{accuracy ? `${Math.round(accuracy * 100)}% accurate on test drawings` : '\u00a0'}</p>
       <ol>
         {status && <li className="status">{status}</li>}
         {!status && guesses && topFive(guesses).map((i) => (

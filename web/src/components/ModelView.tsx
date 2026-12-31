@@ -13,9 +13,10 @@ export function ModelView({ image, centered, onCenteredChange }: Props) {
 
   useLayoutEffect(() => {
     const pixels = new ImageData(SIDE, SIDE);
+    // The models get light ink on black, like their training images. Shown here as
+    // dark ink on paper, to match the canvas.
     for (let i = 0; i < SIDE * SIDE; i++) {
-      pixels.data.fill((image?.[i] ?? 0) * 255, i * 4, i * 4 + 3);
-      pixels.data[i * 4 + 3] = 255;
+      pixels.data.set([29, 30, 32, (image?.[i] ?? 0) * 255], i * 4);
     }
     canvas.current!.getContext('2d')!.putImageData(pixels, 0, 0);
   }, [image]);

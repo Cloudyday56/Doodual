@@ -1,10 +1,4 @@
-"""Download part of Quick, Draw! and build fixed train / validation / test splits.
-
-Each class file is a ~100 MB uint8 array of 28x28 bitmaps. Only the first
-PER_CLASS drawings are needed, so they are fetched with an HTTP range request.
-
-    python training/data.py
-"""
+"""Download part of Quick, Draw! dataset and build fixed train / validation / test splits."""
 import io
 import urllib.parse
 import urllib.request

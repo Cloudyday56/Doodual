@@ -1,24 +1,44 @@
 :root {
   color-scheme: light;
-  --bg: #f6f5f1;
-  --card: #ffffff;
   --text: #1d1e20;
   --muted: #5f6166;
-  --line: #dcdad3;
   --mlp: #c2410c;
   --cnn: #1c62bd;
-  font: 16px/1.45 system-ui, sans-serif;
-  background: var(--bg);
+  font: 16px/1.45 'Fredoka Variable', system-ui, sans-serif;
   color: var(--text);
 }
+
+/* Themes, chosen by data-theme on <html>. --card is for panels, --sheet for the drawing
+   surface and buttons. The doodles are real Quick, Draw! drawings. */
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: var(--doodles) center top / 800px, var(--backdrop); }
+[data-theme='sides'] {
+  --backdrop: linear-gradient(90deg, #fbd9c3, #f3e3ee 50%, #c6dcf6);
+  --doodles: url('/backgrounds/sides.svg');
+  --card: #fcf6f8; --sheet: #fffdfc; --line: #e2d3dc;
+  --mlp-card: #fef3ec; --cnn-card: #f0f6fd;
+}
+[data-theme='paper'] {
+  --backdrop: #fdf0c4;
+  --doodles: url('/backgrounds/paper.svg');
+  --card: #fffaea; --sheet: #fffdf6; --line: #e6d6a4;
+}
+[data-theme='party'] {
+  --backdrop: linear-gradient(160deg, #6d3bd1, #b13fa8 55%, #e0603f);
+  --doodles: url('/backgrounds/party.svg');
+  --card: #f6ecfb; --sheet: #fefaff; --line: #dcc5e8; --text: #2b1a3d; --muted: #665475;
+}
+[data-theme='party'] :is(header, header p, h1, h1 span, .prompt, footer) { color: #fff; }
+[data-theme='party'] :is(.prompt, header) button { color: var(--text); }
+
 * { box-sizing: border-box; }
 body { max-width: 1080px; margin: 0 auto; padding: 24px 20px 40px; }
 h1, h2, p, ol { margin: 0; }
 h1 { font-size: 2rem; letter-spacing: -0.02em; line-height: 1.1; color: var(--mlp); }
 h1 span { color: var(--cnn); }
 h2 { font-size: 1.1rem; }
-header { margin-bottom: 20px; }
-header p, .about, .note, footer, .eye p { color: var(--muted); }
+header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
+.theme { flex: none; display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border-radius: 50%; }
+header p, .about, .note, footer, .eye p, .known p, caption { color: var(--muted); }
 a { color: inherit; }
 
 main {
@@ -34,7 +54,7 @@ main {
 .eye { grid-area: eye; }
 
 button {
-  font: inherit; color: inherit; background: var(--card);
+  font: inherit; color: inherit; background: var(--sheet);
   border: 1px solid var(--line); border-radius: 8px; padding: 6px 14px; cursor: pointer;
 }
 button:hover:not(:disabled) { border-color: var(--muted); }
@@ -45,7 +65,7 @@ button:disabled { opacity: 0.45; cursor: default; }
 .prompt button { margin-left: auto; padding: 4px 10px; font-size: 0.9rem; }
 .paper { position: relative; aspect-ratio: 1; }
 .paper canvas {
-  width: 100%; height: 100%; display: block; background: #fff;
+  width: 100%; height: 100%; display: block; background: var(--sheet);
   border: 1px solid var(--line); border-radius: 12px; touch-action: none; cursor: crosshair;
 }
 .hint {
@@ -54,7 +74,9 @@ button:disabled { opacity: 0.45; cursor: default; }
 }
 .tools { display: flex; gap: 8px; margin-top: 10px; }
 
-.player, .eye, .facts { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.player, .eye, .known, .facts { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.player.mlp { background: var(--mlp-card, var(--card)); }
+.player.cnn { background: var(--cnn-card, var(--card)); }
 .player h2 { color: var(--side); font-size: 1.3rem; }
 .about { font-size: 0.9rem; min-height: 2.9em; }
 .player ol { list-style: none; padding: 0; margin-top: 12px; display: grid; gap: 8px; min-height: 196px; align-content: start; }
@@ -70,17 +92,25 @@ button:disabled { opacity: 0.45; cursor: default; }
 .player .status::before, .player .status::after { display: none; }
 
 .eye { display: flex; gap: 16px; align-items: flex-start; }
-.eye canvas { width: 140px; height: 140px; flex: none; image-rendering: pixelated; border-radius: 6px; background: #000; }
+.eye canvas { width: 140px; height: 140px; flex: none; image-rendering: pixelated; background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; }
 .eye label { display: block; margin: 8px 0 4px; cursor: pointer; }
 .eye input { accent-color: var(--cnn); }
 .note { font-size: 0.9rem; }
 
-.facts { margin-top: 16px; }
+.accuracy { font-size: 0.9rem; font-weight: 600; margin-top: 4px; }
+
+.known, .facts { margin-top: 16px; }
+.known ul { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.known button { padding: 3px 12px; border-radius: 999px; font-size: 0.92rem; }
+.known button[aria-pressed='true'] { background: var(--text); border-color: var(--text); color: #fff; }
+
+summary { font-weight: 600; }
+.facts[open] summary { margin-bottom: 12px; }
+caption { text-align: left; font-size: 0.9rem; }
 table { border-collapse: collapse; margin: 8px 0 12px; width: 100%; max-width: 560px; }
 th, td { text-align: right; padding: 6px 0 6px 16px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
 tbody th { text-align: left; font-weight: 400; padding-left: 0; }
 summary { cursor: pointer; }
-details p { margin-top: 8px; color: var(--muted); }
 footer { margin-top: 20px; font-size: 0.9rem; }
 
 @media (max-width: 860px) {

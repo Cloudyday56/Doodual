@@ -1,6 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState, type Dispatch, type PointerEvent, type SetStateAction } from 'react';
-import { LINE_FRACTION, type Point, type Stroke } from '../raster';
+import { type Point, type Stroke } from '../raster';
 import { extend, PAD_SIDE } from '../strokes';
+
+// Only for looks: the models always see the line width they were trained on.
+const LINE_WIDTH = PAD_SIDE / 40; // 11 px on a full-size, 440 px canvas
 
 interface Props {
   strokes: readonly Stroke[];
@@ -93,13 +96,14 @@ function paint(canvas: HTMLCanvasElement, strokes: readonly Stroke[]): void {
   const zoom = canvas.width / PAD_SIDE;
   ctx.setTransform(zoom, 0, 0, zoom, 0, 0);
   ctx.clearRect(0, 0, PAD_SIDE, PAD_SIDE);
-  ctx.lineWidth = PAD_SIDE * LINE_FRACTION * 0.6; // a little finer than the models see, nicer to draw with
+  ctx.lineWidth = LINE_WIDTH;
   ctx.lineCap = ctx.lineJoin = 'round';
   ctx.strokeStyle = '#1d1e20';
   for (const stroke of strokes) {
     ctx.beginPath();
     ctx.moveTo(...stroke[0]);
     for (const point of stroke) ctx.lineTo(...point);
+    if (stroke.length === 1) ctx.lineTo(stroke[0][0] + 0.01, stroke[0][1]); // browsers skip zero-length lines, so a tap needs this
     ctx.stroke();
   }
 }
