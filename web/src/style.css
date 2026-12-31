@@ -1,0 +1,102 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f6f5f1, #17181b);
+  --card: light-dark(#ffffff, #212327);
+  --text: light-dark(#1d1e20, #ecebe7);
+  --muted: light-dark(#5f6166, #a5a7ad);
+  --line: light-dark(#dcdad3, #383b41);
+  --mlp: light-dark(#c2410c, #fb8a4c);
+  --cnn: light-dark(#1c62bd, #6cabf7);
+  font: 16px/1.45 system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+* { box-sizing: border-box; }
+body { max-width: 1080px; margin: 0 auto; padding: 24px 20px 40px; }
+h1, h2, p, ol { margin: 0; }
+h1 { font-size: 2rem; letter-spacing: -0.02em; line-height: 1.1; color: var(--mlp); }
+h1 span { color: var(--cnn); }
+h2 { font-size: 1.1rem; }
+header { margin-bottom: 20px; }
+header p, .about, .note, footer, .eye p { color: var(--muted); }
+a { color: inherit; }
+
+main {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 440px) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: 'pad mlp cnn' 'pad eye eye';
+  grid-template-rows: auto 1fr;
+}
+.pad { grid-area: pad; }
+.mlp { grid-area: mlp; --side: var(--mlp); }
+.cnn { grid-area: cnn; --side: var(--cnn); }
+.eye { grid-area: eye; }
+
+button {
+  font: inherit; color: inherit; background: var(--card);
+  border: 1px solid var(--line); border-radius: 8px; padding: 6px 14px; cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: var(--muted); }
+button:disabled { opacity: 0.45; cursor: default; }
+:focus-visible { outline: 2px solid var(--cnn); outline-offset: 2px; }
+
+.prompt { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 36px; margin-bottom: 10px; }
+.prompt button { margin-left: auto; padding: 4px 10px; font-size: 0.9rem; }
+.paper { position: relative; aspect-ratio: 1; }
+#canvas {
+  width: 100%; height: 100%; display: block; background: #fff;
+  border: 1px solid var(--line); border-radius: 12px; touch-action: none; cursor: crosshair;
+}
+#hint {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  color: #8a8c91; font-size: 1.2rem; pointer-events: none;
+}
+.tools { display: flex; gap: 8px; margin-top: 10px; }
+
+.player, .eye, .facts { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.player h2 { color: var(--side); font-size: 1.3rem; }
+.about { font-size: 0.9rem; min-height: 2.9em; }
+.player ol { list-style: none; padding: 0; margin-top: 12px; display: grid; gap: 8px; min-height: 196px; align-content: start; }
+.player li { position: relative; display: flex; justify-content: space-between; gap: 8px; padding-bottom: 7px; }
+.player li:first-child { font-size: 1.25rem; font-weight: 650; }
+.player li::before, .player li::after {
+  content: ''; position: absolute; left: 0; bottom: 0; height: 4px; border-radius: 2px;
+}
+.player li::before { width: 100%; background: var(--line); }
+.player li::after { width: calc(var(--p) * 100%); background: var(--side); }
+.player li span:last-child { font-variant-numeric: tabular-nums; }
+.player .status { color: var(--muted); font-size: 1rem; font-weight: 400; }
+.player .status::before, .player .status::after { display: none; }
+
+.eye { display: flex; gap: 16px; align-items: flex-start; }
+#seen { width: 140px; height: 140px; flex: none; image-rendering: pixelated; border-radius: 6px; background: #000; }
+.eye label { display: block; margin: 8px 0 4px; cursor: pointer; }
+.eye input { accent-color: var(--cnn); }
+.note { font-size: 0.9rem; }
+
+.facts { margin-top: 16px; }
+table { border-collapse: collapse; margin: 8px 0 12px; width: 100%; max-width: 560px; }
+th, td { text-align: right; padding: 6px 0 6px 16px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+tbody th { text-align: left; font-weight: 400; padding-left: 0; }
+summary { cursor: pointer; }
+details p { margin-top: 8px; color: var(--muted); }
+footer { margin-top: 20px; font-size: 0.9rem; }
+
+@media (max-width: 860px) {
+  main {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: 'pad pad' 'mlp cnn' 'eye eye';
+    grid-template-rows: none;
+  }
+  .pad { width: 100%; max-width: 440px; margin: 0 auto; }
+}
+@media (max-width: 480px) {
+  body { padding: 16px 12px 32px; }
+  main { gap: 10px; }
+  .player { padding: 12px; }
+  .about { display: none; }
+  .player li:first-child { font-size: 1.05rem; }
+  .player li { font-size: 0.92rem; }
+  #seen { width: 96px; height: 96px; }
+}
