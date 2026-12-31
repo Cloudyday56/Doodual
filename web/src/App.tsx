@@ -46,7 +46,7 @@ export function App({info: loadingInfo, mlp, cnn}: Props) {
             <header>
                 <div>
                     <h1>Doo<span>dual</span></h1>
-                    <p>Two neural networks guess your drawing as you draw it.</p>
+                    <p>Two neural networks compete to guess your drawing in real time.</p>
                 </div>
                 <ThemeButton/>
             </header>
@@ -62,10 +62,10 @@ export function App({info: loadingInfo, mlp, cnn}: Props) {
                     <DrawingPad strokes={strokes} setStrokes={setStrokes}/>
                 </section>
 
-                <Player id="mlp" name="MLP" about="Written from scratch in NumPy. Sees 784 separate pixels."
+                <Player id="mlp" name="MLP" about="Written from scratch in NumPy."
                         accuracy={info?.metrics.mlp.top1}
                         model={mlp} image={image} classes={classes}/>
-                <Player id="cnn" name="CNN" about="Built in PyTorch. Slides small filters over the image."
+                <Player id="cnn" name="CNN" about="Built in PyTorch."
                         accuracy={info?.metrics.cnn.top1}
                         model={cnn} image={image} classes={classes}/>
 
@@ -75,7 +75,7 @@ export function App({info: loadingInfo, mlp, cnn}: Props) {
             {info && <ClassList classes={info.classes} current={idea} onPick={startOn}/>}
             {info && <Facts metrics={info.metrics}/>}
 
-            <footer>Everything runs in your browser, and your drawings never leave it.</footer>
+            <footer>Everything runs in your browser, so all your drawings are private.</footer>
         </>
     );
 }

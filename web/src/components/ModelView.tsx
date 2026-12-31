@@ -25,15 +25,14 @@ export function ModelView({image, centered, onCenteredChange}: Props) {
         <section className="eye" aria-labelledby="eye-title">
             <canvas ref={canvas} width={SIDE} height={SIDE} aria-hidden="true"/>
             <div>
-                <h2 id="eye-title">What they see</h2>
+                <h2 id="eye-title">What the models see</h2>
                 <p>Your drawing, shrunk to 28 × 28 pixels.</p>
                 <label>
                     <input type="checkbox" checked={centered}
                            onChange={(e) => onCenteredChange(e.target.checked)}/>{' '}
                     Center and resize my drawing first
                 </label>
-                <p className="note">Both models learned from centered drawings. Turn this off, then draw small or in a
-                    corner.</p>
+                <p className="note">Try turning this off and drawing in a corner to see how the guesses change.</p>
             </div>
         </section>
     );
