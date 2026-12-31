@@ -6,65 +6,9 @@
     <title>Doodual: two neural networks guess your drawing</title>
     <meta name="description" content="Draw something and watch a multilayer perceptron and a convolutional network race to guess it, live in your browser." />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-    <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
-    <header>
-      <h1>Doo<span>dual</span></h1>
-      <p>Two neural networks guess your drawing as you draw it.</p>
-    </header>
-
-    <main>
-      <section class="pad" aria-label="Drawing">
-        <p class="prompt">Try drawing <strong id="prompt">…</strong> <button id="next" type="button">Another idea</button></p>
-        <div class="paper">
-          <canvas id="canvas" aria-label="Drawing area. Draw with a mouse, pen or finger."></canvas>
-          <p id="hint">Draw here</p>
-        </div>
-        <div class="tools">
-          <button id="undo" type="button" disabled>Undo</button>
-          <button id="clear" type="button" disabled>Clear</button>
-        </div>
-      </section>
-
-      <section class="player mlp" aria-labelledby="mlp-name">
-        <h2 id="mlp-name">MLP</h2>
-        <p class="about">Written from scratch in NumPy. Sees 784 separate pixels.</p>
-        <ol id="mlp-guesses"></ol>
-      </section>
-
-      <section class="player cnn" aria-labelledby="cnn-name">
-        <h2 id="cnn-name">CNN</h2>
-        <p class="about">Built in PyTorch. Slides small filters over the image.</p>
-        <ol id="cnn-guesses"></ol>
-      </section>
-
-      <section class="eye" aria-labelledby="eye-title">
-        <canvas id="seen" width="28" height="28" aria-hidden="true"></canvas>
-        <div>
-          <h2 id="eye-title">What they see</h2>
-          <p>Your drawing, shrunk to 28 × 28 pixels.</p>
-          <label><input id="center" type="checkbox" checked /> Center and resize my drawing first</label>
-          <p class="note">Both models learned from centered drawings. Turn this off, then draw small or in a corner.</p>
-        </div>
-      </section>
-    </main>
-
-    <section class="facts" aria-labelledby="facts-title">
-      <h2 id="facts-title">On 50,000 test drawings</h2>
-      <table>
-        <thead><tr><th></th><th scope="col">MLP</th><th scope="col">CNN</th></tr></thead>
-        <tbody id="facts"></tbody>
-      </table>
-      <details>
-        <summary>The 50 things they know</summary>
-        <p id="classes"></p>
-      </details>
-    </section>
-
-    <footer>
-      Trained on Google's <a href="https://github.com/googlecreativelab/quickdraw-dataset">Quick, Draw! dataset</a> (CC BY 4.0).
-      Everything runs in your browser, and your drawings never leave it.
-    </footer>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
